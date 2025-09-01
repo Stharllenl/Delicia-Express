@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delícia Express - Delivery Online</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1><i class="fas fa-utensils"></i> Delícia Express</h1>
+                </div>
+                <div class="cart-icon" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Peça Agora e Receba em Casa</h2>
+                <p>Os melhores pratos da cidade com entrega rápida e segura</p>
+                <button class="btn-primary" onclick="scrollToMenu()">Ver Cardápio</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu">
+        <div class="container">
+            <h2 class="section-title">Nosso Cardápio</h2>
+            
+            <!-- Filtros -->
+            <div class="menu-filters">
+                <button class="filter-btn active" data-category="all">Todos</button>
+                <button class="filter-btn" data-category="principais">Pratos Principais</button>
+                <button class="filter-btn" data-category="lanches">Lanches</button>
+                <button class="filter-btn" data-category="bebidas">Bebidas</button>
+                <button class="filter-btn" data-category="sobremesas">Sobremesas</button>
+            </div>
+
+            <!-- Grid de Pratos -->
+            <div class="menu-grid" id="menuGrid">
+                <!-- Pratos Principais -->
+                <div class="menu-item" data-category="principais">
+                    <div class="item-image">
+                        <img src="assets/images/prato1.jpg" alt="Filé com Fritas">
+                    </div>
+                    <div class="item-info">
+                        <h3>Filé Grelhado com Fritas</h3>
+                        <p>Filé mignon grelhado acompanhado de batatas fritas crocantes e salada</p>
+                        <div class="item-price">R$ 35,90</div>
+                        <button class="btn-add-cart" onclick="addToCart(1, 'Filé Grelhado com Fritas', 35.90, 'assets/images/prato1.jpg')">
+                            <i class="fas fa-plus"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="principais">
+                    <div class="item-image">
+                        <img src="assets/images/prato3.jpg" alt="Salmão Grelhado">
+                    </div>
+                    <div class="item-info">
+                        <h3>Salmão Grelhado</h3>
+                        <p>Salmão fresco grelhado com legumes da estação e molho especial</p>
+                        <div class="item-price">R$ 42,90</div>
+                        <button class="btn-add-cart" onclick="addToCart(2, 'Salmão Grelhado', 42.90, 'assets/images/prato3.jpg')">
+                            <i class="fas fa-plus"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="principais">
+                    <div class="item-image">
+                        <img src="assets/images/prato2.png" alt="Risotto de Camarão">
+                    </div>
+                    <div class="item-info">
+                        <h3>Risotto de Camarão</h3>
+                        <p>Risotto cremoso com camarões frescos e toque de limão siciliano</p>
+                        <div class="item-price">R$ 38,90</div>
+                        <button class="btn-add-cart" onclick="addToCart(3, 'Risotto de Camarão', 38.90, 'assets/images/prato2.png')">
+                            <i class="fas fa-plus"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Lanches -->
+                <div class="menu-item" data-category="lanches">
+                    <div class="item-image">
+                        <img src="assets/images/prato1.jpg" alt="Hambúrguer Artesanal">
+                    </div>
+                    <div class="item-info">
+                        <h3>Hambúrguer Artesanal</h3>
+                        <p>Pão brioche, hambúrguer 180g, queijo, alface, tomate e molho especial</p>
+                        <div class="item-price">R$ 28,90</div>
+                        <button class="btn-add-cart" onclick="addToCart(4, 'Hambúrguer Artesanal', 28.90, 'assets/images/prato1.jpg')">
+                            <i class="fas fa-plus"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="lanches">
+                    <div class="item-image">
+                        <img src="assets/images/prato2.png" alt="Sanduíche Natural">
+                    </div>
+                    <div class="item-info">
+                        <h3>Sanduíche Natural</h3>
+                        <p>Pão integral, peito de peru, queijo branco, alface e tomate</p>
+                        <div class="item-price">R$ 18,90</div>
+                        <button class="btn-add-cart" onclick="addToCart(5, 'Sanduíche Natural', 18.90, 'assets/images/prato2.png')">
+                            <i class="fas fa-plus"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bebidas -->
+                <div class="menu-item" data-category="bebidas">
+                    <div class="item-image">
+                        <img src="assets/images/prato3.jpg" alt="Refrigerante">
+                    </div>
+                    <div class="item-info">
+                        <h3>Refrigerante Lata</h3>
+                        <p>Coca-Cola, Guaraná, Fanta ou Sprite - 350ml</p>
+                        <div class="item-price">R$ 5,90</div>
+                        <button class="btn-add-cart" onclick="addToCart(6, 'Refrigerante Lata', 5.90, 'assets/images/prato3.jpg')">
+                            <i class="fas fa-plus"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="bebidas">
+                    <div class="item-image">
+                        <img src="assets/images/prato1.jpg" alt="Suco Natural">
+                    </div>
+                    <div class="item-info">
+                        <h3>Suco Natural</h3>
+                        <p>Laranja, limão, maracujá ou acerola - 500ml</p>
+                        <div class="item-price">R$ 8,90</div>
+                        <button class="btn-add-cart" onclick="addToCart(7, 'Suco Natural', 8.90, 'assets/images/prato1.jpg')">
+                            <i class="fas fa-plus"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sobremesas -->
+                <div class="menu-item" data-category="sobremesas">
+                    <div class="item-image">
+                        <img src="assets/images/prato2.png" alt="Pudim de Leite">
+                    </div>
+                    <div class="item-info">
+                        <h3>Pudim de Leite</h3>
+                        <p>Pudim cremoso de leite condensado com calda de caramelo</p>
+                        <div class="item-price">R$ 12,90</div>
+                        <button class="btn-add-cart" onclick="addToCart(8, 'Pudim de Leite', 12.90, 'assets/images/prato2.png')">
+                            <i class="fas fa-plus"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="sobremesas">
+                    <div class="item-image">
+                        <img src="assets/images/prato3.jpg" alt="Brownie">
+                    </div>
+                    <div class="item-info">
+                        <h3>Brownie com Sorvete</h3>
+                        <p>Brownie de chocolate quente acompanhado de sorvete de baunilha</p>
+                        <div class="item-price">R$ 15,90</div>
+                        <button class="btn-add-cart" onclick="addToCart(9, 'Brownie com Sorvete', 15.90, 'assets/images/prato3.jpg')">
+                            <i class="fas fa-plus"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> Seu Pedido</h3>
+            <button class="close-cart" onclick="toggleCart()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart">
+                <i class="fas fa-shopping-cart"></i>
+                <p>Seu carrinho está vazio</p>
+            </div>
+        </div>
+        <div class="cart-footer" id="cartFooter" style="display: none;">
+            <div class="cart-total">
+                <strong>Total: R$ <span id="cartTotal">0,00</span></strong>
+            </div>
+            <button class="btn-checkout" onclick="proceedToCheckout()">
+                Finalizar Pedido
+            </button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Finalizar Pedido</h3>
+                <button class="close-modal" onclick="closeCheckout()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="checkoutForm">
+                    <!-- Dados Pessoais -->
+                    <div class="form-section">
+                        <h4><i class="fas fa-user"></i> Dados Pessoais</h4>
+                        <div class="form-group">
+                            <label for="customerName">Nome Completo</label>
+                            <input type="text" id="customerName" name="customerName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="customerPhone">Telefone</label>
+                            <input type="tel" id="customerPhone" name="customerPhone" required>
+                        </div>
+                    </div>
+
+                    <!-- Endereço de Entrega -->
+                    <div class="form-section">
+                        <h4><i class="fas fa-map-marker-alt"></i> Endereço de Entrega</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cep">CEP</label>
+                                <input type="text" id="cep" name="cep" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="street">Rua</label>
+                                <input type="text" id="street" name="street" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="number">Número</label>
+                                <input type="text" id="number" name="number" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="complement">Complemento</label>
+                                <input type="text" id="complement" name="complement">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="neighborhood">Bairro</label>
+                                <input type="text" id="neighborhood" name="neighborhood" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="city">Cidade</label>
+                                <input type="text" id="city" name="city" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Forma de Pagamento -->
+                    <div class="form-section">
+                        <h4><i class="fas fa-credit-card"></i> Forma de Pagamento</h4>
+                        <div class="payment-options">
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="dinheiro" required>
+                                <span class="payment-icon"><i class="fas fa-money-bill-wave"></i></span>
+                                <span>Dinheiro</span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="cartao" required>
+                                <span class="payment-icon"><i class="fas fa-credit-card"></i></span>
+                                <span>Cartão</span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="pix-agora" required>
+                                <span class="payment-icon"><i class="fas fa-qrcode"></i></span>
+                                <span>PIX Agora</span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="pix-entrega" required>
+                                <span class="payment-icon"><i class="fab fa-pix"></i></span>
+                                <span>PIX na Entrega</span>
+                            </label>
+                        </div>
+                        <div class="form-group" id="changeGroup" style="display: none;">
+                            <label for="changeFor">Troco para quanto?</label>
+                            <input type="number" id="changeFor" name="changeFor" step="0.01" placeholder="Ex: 50.00">
+                        </div>
+                    </div>
+
+                    <!-- Observações -->
+                    <div class="form-section">
+                        <h4><i class="fas fa-comment"></i> Observações</h4>
+                        <div class="form-group">
+                            <textarea id="observations" name="observations" rows="3" placeholder="Alguma observação sobre o pedido?"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Resumo do Pedido -->
+                    <div class="form-section">
+                        <h4><i class="fas fa-receipt"></i> Resumo do Pedido</h4>
+                        <div class="order-summary" id="orderSummary"></div>
+                        <div class="order-total">
+                            <strong>Total: R$ <span id="modalTotal">0,00</span></strong>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-send-whatsapp">
+                        <i class="fab fa-whatsapp"></i> Enviar Pedido via WhatsApp
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- PIX QR Code Modal -->
+    <div class="modal" id="pixModal">
+        <div class="modal-content pix-modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-qrcode"></i> Pagamento via PIX</h3>
+                <button class="close-modal" onclick="closePixModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body pix-modal-body">
+                <div class="pix-instructions">
+                    <h4>Como pagar com PIX:</h4>
+                    <ol>
+                        <li>Abra o app do seu banco</li>
+                        <li>Escolha a opção PIX</li>
+                        <li>Escaneie o QR Code abaixo</li>
+                        <li>Confirme o pagamento</li>
+                    </ol>
+                </div>
+                
+                <div class="qr-code-container">
+                    <div id="qrcode"></div>
+                    <div class="pix-info">
+                        <p><strong>Valor:</strong> R$ <span id="pixAmount">0,00</span></p>
+                        <p><strong>Chave PIX:</strong> <span id="pixKey">delicia.express@email.com</span></p>
+                    </div>
+                </div>
+
+                <div class="pix-copy-section">
+                    <label for="pixCopyPaste">Ou copie e cole o código PIX:</label>
+                    <div class="copy-container">
+                        <input type="text" id="pixCopyPaste" readonly>
+                        <button class="btn-copy" onclick="copyPixCode()">
+                            <i class="fas fa-copy"></i> Copiar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pix-timer">
+                    <p>⏰ Este QR Code expira em: <span id="pixTimer">15:00</span></p>
+                </div>
+
+                <div class="pix-actions">
+                    <button class="btn-pix-paid" onclick="confirmPixPayment()">
+                        <i class="fas fa-check"></i> Já Paguei
+                    </button>
+                    <button class="btn-pix-cancel" onclick="closePixModal()">
+                        Cancelar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-utensils"></i> Delícia Express</h3>
+                    <p>Os melhores pratos da cidade com entrega rápida e segura.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <p><i class="fas fa-phone"></i> (11) 99999-8888</p>
+                    <p><i class="fas fa-envelope"></i> contato@deliciaexpress.com</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Horário de Funcionamento</h4>
+                    <p>Segunda a Domingo</p>
+                    <p>18:00 às 23:30</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Delícia Express. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
