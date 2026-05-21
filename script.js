@@ -31,7 +31,7 @@ function setupEventListeners() {
 
   // Opções de pagamento
   const paymentOptions = document.querySelectorAll(
-    'input[name="paymentMethod"]'
+    'input[name="paymentMethod"]',
   );
   paymentOptions.forEach((option) => {
     option.addEventListener("change", handlePaymentMethodChange);
@@ -137,7 +137,7 @@ function updateCartDisplay() {
   // Calcular total
   const totalPrice = cart.reduce(
     (sum, item) => sum + item.price * item.quantity,
-    0
+    0,
   );
 
   if (cart.length === 0) {
@@ -159,7 +159,7 @@ function updateCartDisplay() {
                 <div class="cart-item-info">
                     <h4>${item.name}</h4>
                     <div class="cart-item-price">R$ ${item.price.toFixed(
-                      2
+                      2,
                     )}</div>
                     <div class="cart-item-controls">
                         <button class="qty-btn" onclick="updateQuantity(${
@@ -181,7 +181,7 @@ function updateCartDisplay() {
                     </div>
                 </div>
             </div>
-        `
+        `,
       )
       .join("");
 
@@ -235,7 +235,7 @@ function updateOrderSummary() {
 
   const totalPrice = cart.reduce(
     (sum, item) => sum + item.price * item.quantity,
-    0
+    0,
   );
 
   orderSummary.innerHTML = cart
@@ -245,7 +245,7 @@ function updateOrderSummary() {
             <span>${item.quantity}x ${item.name}</span>
             <span>R$ ${(item.price * item.quantity).toFixed(2)}</span>
         </div>
-    `
+    `,
     )
     .join("");
 
@@ -307,7 +307,7 @@ async function lookupCEP(event) {
 // Validação do formulário
 function setupFormValidation() {
   const inputs = document.querySelectorAll(
-    "input[required], textarea[required]"
+    "input[required], textarea[required]",
   );
 
   inputs.forEach((input) => {
@@ -342,7 +342,7 @@ function validateField(event) {
       if (!phoneRegex.test(value)) {
         showFieldError(
           field,
-          "Telefone inválido. Use o formato (11) 99999-9999"
+          "Telefone inválido. Use o formato (11) 99999-9999",
         );
         return false;
       }
@@ -424,7 +424,7 @@ function handleCheckoutSubmit(event) {
 // Validar formulário completo
 function validateForm() {
   const requiredFields = document.querySelectorAll(
-    "input[required], textarea[required]"
+    "input[required], textarea[required]",
   );
   let isValid = true;
 
@@ -436,7 +436,7 @@ function validateForm() {
 
   // Verificar se método de pagamento foi selecionado
   const paymentMethod = document.querySelector(
-    'input[name="paymentMethod"]:checked'
+    'input[name="paymentMethod"]:checked',
   );
   if (!paymentMethod) {
     showNotification("Selecione uma forma de pagamento", "error");
@@ -448,7 +448,7 @@ function validateForm() {
 
 // Enviar pedido para WhatsApp
 function sendToWhatsApp(orderData) {
-  const whatsappNumber = "5521973697073"; // Número do restaurante
+  const whatsappNumber = "5521995314300"; // Número do restaurante
 
   let message = `🍽️ *NOVO PEDIDO - Delícia Express*\n\n`;
 
@@ -483,7 +483,7 @@ function sendToWhatsApp(orderData) {
       message += "Dinheiro";
       if (orderData.payment.changeFor) {
         message += ` (Troco para R$ ${parseFloat(
-          orderData.payment.changeFor
+          orderData.payment.changeFor,
         ).toFixed(2)})`;
       }
       break;
@@ -505,7 +505,7 @@ function sendToWhatsApp(orderData) {
   }
 
   message += `⏰ *Pedido realizado em:* ${new Date().toLocaleString(
-    "pt-BR"
+    "pt-BR",
   )}\n\n`;
   message += `Obrigado pela preferência! 😊`;
 
@@ -777,7 +777,7 @@ function generatePixQRCode(orderData) {
         const container = document.querySelector(".qr-code-container");
         container.classList.add("generated");
       }
-    }
+    },
   );
 }
 
